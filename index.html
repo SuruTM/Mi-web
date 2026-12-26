@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es" data-size="n">
+<head>
+<meta charset="utf-8">
+<title>Llamar a Alejandro</title>
+<meta name="claude:search" content="App para celular que permite a un paciente llamar a su cuidador, Alejandro, o avisarle por WhatsApp con un toque: agua, comida, baño, dolor, estoy bien o ayuda. Botones grandes y de colores suaves, recordatorios de medicinas, envío de ubicación y datos de emergencia. Parecida a un botón de asistencia en casa.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5d6b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#eef6f6;--ink:#10303a;--mut:#51707a;--card:#fff;--line:#d3e3e5;--soft:#dcecee;--acc:#0b5d6b;--accx:#fff;--g1:#17a673;--g2:#0e7c66;--sos:#c0392b;--warn:#fff1c9;--warntx:#6b4400;--fs:19px;
+--c0b:#e0f2fe;--c0t:#0c4a6e;--c1b:#dcfce7;--c1t:#14532d;--c2b:#ede9fe;--c2t:#4c1d95;--c3b:#ffedd5;--c3t:#7c2d12;--c4b:#fee2e2;--c4t:#7f1d1d;--c5b:#fef9c3;--c5t:#713f12;--c6b:#fce7f3;--c6t:#831843;--c7b:#ccfbf1;--c7t:#134e4a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1a1e;--ink:#e6f2f3;--mut:#93b0b6;--card:#132a30;--line:#25424a;--soft:#183840;--acc:#6fcbdc;--accx:#06232a;--g1:#1fb985;--g2:#12806a;--sos:#e5584a;--warn:#41330b;--warntx:#fde7a0;
+--c0b:#12384f;--c0t:#bfe6fb;--c1b:#123b25;--c1t:#bdf0cd;--c2b:#2b2354;--c2t:#d9d0fb;--c3b:#4a2a13;--c3t:#fcd9b2;--c4b:#4a1c1c;--c4t:#fbc9c9;--c5b:#43380f;--c5t:#f8ecaa;--c6b:#4b1a33;--c6t:#fbcfe3;--c7b:#0f3a37;--c7t:#b6efe7}}
+:root[data-theme="dark"]{--bg:#0b1a1e;--ink:#e6f2f3;--mut:#93b0b6;--card:#132a30;--line:#25424a;--soft:#183840;--acc:#6fcbdc;--accx:#06232a;--g1:#1fb985;--g2:#12806a;--sos:#e5584a;--warn:#41330b;--warntx:#fde7a0;
+--c0b:#12384f;--c0t:#bfe6fb;--c1b:#123b25;--c1t:#bdf0cd;--c2b:#2b2354;--c2t:#d9d0fb;--c3b:#4a2a13;--c3t:#fcd9b2;--c4b:#4a1c1c;--c4t:#fbc9c9;--c5b:#43380f;--c5t:#f8ecaa;--c6b:#4b1a33;--c6t:#fbcfe3;--c7b:#0f3a37;--c7t:#b6efe7}
+html[data-size="l"]{--fs:22px}html[data-size="xl"]{--fs:26px}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:var(--fs);line-height:1.35}
+main{max-width:520px;margin:0 auto;padding:14px 16px 28px}
+button,a{font:inherit;cursor:pointer}
+h1{font-size:1.3em;margin:0;font-weight:800}
+h2{font-size:1.05em;margin:24px 0 8px;font-weight:800}
+.hero{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--acc);color:var(--accx);display:grid;place-items:center;font-weight:800;font-size:1.5em;flex:none}
+.hero .t{flex:1;min-width:0}
+.hi{font-size:1.15em;font-weight:800}
+.sub{color:var(--mut);font-size:.82em}
+.ib{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;min-width:46px;height:46px;font-size:20px}
+.call{display:flex;align-items:center;gap:16px;width:100%;min-height:128px;background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-radius:28px;text-decoration:none;padding:18px 22px;box-shadow:0 10px 24px -10px var(--g2)}
+.call .ic{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:36px;flex:none}
+.call b{display:block;font-size:1.45em;font-weight:800;line-height:1.1}
+.call small{font-size:.8em;opacity:.92}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.req{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:116px;border:0;border-radius:22px;text-decoration:none;font-weight:800;text-align:center;padding:10px;width:100%;background:var(--cb);color:var(--ct)}
+.req span{font-size:2em;line-height:1}
+.req:active,.call:active,.sos:active{transform:scale(.97)}
+.wide{grid-column:1/-1;min-height:72px;flex-direction:row;gap:12px}
+.wide span{font-size:1.6em}
+.c0{--cb:var(--c0b);--ct:var(--c0t)}.c1{--cb:var(--c1b);--ct:var(--c1t)}.c2{--cb:var(--c2b);--ct:var(--c2t)}.c3{--cb:var(--c3b);--ct:var(--c3t)}.c4{--cb:var(--c4b);--ct:var(--c4t)}.c5{--cb:var(--c5b);--ct:var(--c5t)}.c6{--cb:var(--c6b);--ct:var(--c6t)}.c7{--cb:var(--c7b);--ct:var(--c7t)}
+.sos{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;background:var(--sos);color:#fff;border-radius:22px;text-decoration:none;font-weight:800}
+.med{display:block;margin-bottom:14px;background:var(--warn);color:var(--warntx);border:3px solid var(--warntx);border-radius:22px;padding:14px;text-decoration:none;font-weight:800;text-align:center}
+.med small{display:block;font-weight:400}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:488px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 16px;font-weight:700;display:none;z-index:5}
+.toast.on{display:block}
+.note{color:var(--mut);font-size:.82em}
+label{display:block;font-weight:700;margin:14px 0 4px}
+label.ck{display:flex;gap:10px;align-items:center}
+input[type=text],input[type=tel],input[type=password],input[type=time],select,textarea{width:100%;font:inherit;padding:12px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink)}
+textarea{min-height:90px}
+.row{display:flex;gap:8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px;margin-bottom:8px}
+.row input[type=text],.row input[type=time]{border:0;padding:8px}
+.row input.em{width:56px;text-align:center;flex:none}
+.row input[type=time]{width:130px;flex:none}
+.row input[type=checkbox],label.ck input{width:26px;height:26px;flex:none}
+.row .x{background:none;border:0;color:var(--sos);font-size:22px;flex:none}
+.prim{background:var(--acc);color:var(--accx);border:0;border-radius:16px;padding:14px 18px;font-weight:800;width:100%;margin-top:14px}
+.sec{background:var(--soft);color:var(--ink);border:0;border-radius:16px;padding:12px 16px;font-weight:700;width:100%;margin-top:8px}
+.hide{display:none}
+.log{font-size:.85em;color:var(--mut);margin:0;padding-left:18px}
+.info{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;white-space:pre-wrap}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+ <section id="home">
+  <div class="hero">
+   <div class="av" id="av">A</div>
+   <div class="t"><div class="hi" id="hi">Hola</div><div class="sub" id="sub">Toca el botón verde para llamar a Alejandro</div></div>
+   <button class="ib" id="infob" aria-label="Mis datos" style="display:none">🪪</button>
+   <button class="ib" id="gear" aria-label="Configuración">⚙</button>
+  </div>
+  <div id="medwrap"></div>
+  <div id="callwrap"></div>
+  <div class="grid" id="grid"></div>
+  <div id="soswrap"></div>
+ </section>
+
+ <section id="infov" class="hide">
+  <div class="bar"><h1>Mis datos</h1><button class="ib" id="backi" aria-label="Volver">✕</button></div>
+  <div class="info" id="infotxt"></div>
+ </section>
+
+ <section id="pin" class="hide">
+  <div class="bar"><h1>Configuración</h1><button class="ib" id="back1" aria-label="Volver">✕</button></div>
+  <label for="pinin">Escribe el PIN</label>
+  <input id="pinin" type="password" inputmode="numeric" autocomplete="off">
+  <p class="note" id="pinerr"></p>
+  <button class="prim" id="pinok">Entrar</button>
+ </section>
+
+ <section id="cfg" class="hide">
+  <div class="bar"><h1>Configuración</h1><button class="ib" id="back2" aria-label="Guardar y volver">✕</button></div>
+  <p class="note">Los cambios se guardan en este teléfono.</p>
+  <h2>Cuidador</h2>
+  <label for="cname">Nombre</label><input id="cname" type="text">
+  <label for="cphone">Teléfono (con código de país)</label><input id="cphone" type="tel">
+  <h2>Paciente</h2>
+  <label for="pname">Nombre del paciente</label><input id="pname" type="text">
+  <label for="addr">Dirección (se envía junto a la ubicación)</label><input id="addr" type="text">
+  <label for="notes">Datos importantes: alergias, condiciones, medicinas, médico</label><textarea id="notes"></textarea>
+  <h2>Avisos y emergencias</h2>
+  <label for="mode">Los avisos se envían por</label>
+  <select id="mode"><option value="wa">WhatsApp</option><option value="sms">Mensaje de texto (SMS)</option></select>
+  <label for="emnum">Número de emergencias</label><input id="emnum" type="tel">
+  <label class="ck"><input type="checkbox" id="showsos"> Mostrar botón de emergencias</label>
+  <label class="ck"><input type="checkbox" id="showloc"> Mostrar botón para enviar la ubicación</label>
+  <h2>Botones de aviso</h2>
+  <p class="note">Marca los que se muestran. Edita el emoji y el texto.</p>
+  <div id="list"></div>
+  <button class="sec" id="add">Añadir botón</button>
+  <h2>Recordatorios de medicinas</h2>
+  <p class="note">La alarma suena solo con la app abierta en pantalla.</p>
+  <div id="meds"></div>
+  <button class="sec" id="addmed">Añadir medicina</button>
+  <h2>Comodidad</h2>
+  <label for="size">Tamaño de letra</label>
+  <select id="size"><option value="n">Normal</option><option value="l">Grande</option><option value="xl">Muy grande</option></select>
+  <label class="ck"><input type="checkbox" id="speak"> Decir en voz alta lo que se toca</label>
+  <label class="ck"><input type="checkbox" id="vib"> Vibrar al tocar</label>
+  <label for="pinset">PIN de configuración (vacío = sin PIN)</label><input id="pinset" type="password" inputmode="numeric" autocomplete="off">
+  <h2>Últimos avisos</h2>
+  <ul class="log" id="log"></ul>
+  <button class="sec" id="clearlog">Borrar historial</button>
+  <button class="prim" id="save">Guardar</button>
+  <button class="sec" id="reset">Restaurar valores iniciales</button>
+ </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var KEY="llamar-a-alejandro-v2";
+var DEF={cname:"Alejandro",cphone:"+56 937791064",pname:"",addr:"",notes:"",mode:"wa",emnum:"131",showsos:true,showloc:true,size:"n",speak:false,vib:true,pin:"2580",log:[],
+ reqs:[{e:"😊",t:"Estoy bien",on:true},{e:"💧",t:"Quiero agua",on:true},{e:"🍽",t:"Tengo hambre",on:true},{e:"🚻",t:"Necesito ir al baño",on:true},{e:"🤕",t:"Me duele algo",on:true},{e:"🛏",t:"Quiero acostarme",on:true},{e:"🙋",t:"Necesito ayuda",on:true},{e:"📺",t:"Compañía, por favor",on:false}],
+ meds:[]};
+var cfg=load();
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function load(){try{var s=localStorage.getItem(KEY);if(s)return Object.assign(clone(DEF),JSON.parse(s))}catch(e){}return clone(DEF)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg))}catch(e){toast("No se pudo guardar en este teléfono")}}
+function $(i){return document.getElementById(i)}
+function digits(s){return (s||"").replace(/[^\d]/g,"")}
+function tel(s){return (s||"").replace(/\s/g,"")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},3500)}
+function show(id){["home","pin","cfg","infov"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
+function say(t){if(!cfg.speak)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-ES";speechSynthesis.speak(u)}catch(e){}}
+function buzz(){if(cfg.vib){try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function hhmm(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function addLog(t){cfg.log.unshift({t:t,d:Date.now()});cfg.log=cfg.log.slice(0,20);save()}
+function msgLink(text){
+ var body=encodeURIComponent((cfg.pname?cfg.pname+": ":"")+text);
+ if(cfg.mode==="sms")return "sms:"+tel(cfg.cphone)+"?&body="+body;
+ return "https://wa.me/"+digits(cfg.cphone)+"?text="+body;
+}
+function greet(){var h=new Date().getHours();return h<6?"Buenas noches":h<13?"Buenos días":h<20?"Buenas tardes":"Buenas noches"}
+function render(){
+ document.documentElement.setAttribute("data-size",cfg.size||"n");
+ var name=cfg.cname||"mi cuidador";
+ document.title="Llamar a "+name;
+ $("av").textContent=(name.trim().charAt(0)||"A").toUpperCase();
+ $("hi").textContent=greet()+(cfg.pname?", "+cfg.pname:"");
+ $("sub").textContent="Toca el botón verde para llamar a "+name;
+ $("infob").style.display=(cfg.addr||cfg.notes)?"":"none";
+ $("callwrap").innerHTML='<a class="call" data-say="Llamando a '+esc(name)+'" href="tel:'+esc(tel(cfg.cphone))+'"><span class="ic">📞</span><span><b>Llamar a '+esc(name)+'</b><small>Toca para llamar</small></span></a>';
+ var h="",n=0;
+ cfg.reqs.forEach(function(r){if(r.on&&r.t){h+='<a class="req c'+(n%8)+'" data-log="'+esc(r.t)+'" data-say="'+esc(r.t)+'" href="'+esc(msgLink(r.t))+'" target="_blank" rel="noopener"><span>'+esc(r.e||"🔔")+'</span>'+esc(r.t)+'</a>';n++}});
+ if(cfg.showloc)h+='<button class="req c7 wide" id="locb"><span>📍</span>Enviar mi ubicación</button>';
+ $("grid").innerHTML=h;
+ $("soswrap").innerHTML=cfg.showsos&&cfg.emnum?'<a class="sos" data-say="Llamando a emergencias" href="tel:'+esc(tel(cfg.emnum))+'">🚨 Emergencias '+esc(cfg.emnum)+'</a>':"";
+ checkMeds();
+}
+document.addEventListener("click",function(e){
+ var a=e.target.closest("a[data-say],a[data-log]");
+ if(a){buzz();say(a.getAttribute("data-say")||"");
+  var l=a.getAttribute("data-log");if(l){addLog(l);toast("Abriendo WhatsApp. Toca enviar para avisar.")}}
+ if(e.target.closest("#locb")){buzz();say("Buscando tu ubicación");sendLoc()}
+});
+function sendLoc(){
+ if(!navigator.geolocation){toast("Este teléfono no permite ubicación");return}
+ navigator.geolocation.getCurrentPosition(function(p){
+  var t="Mi ubicación: https://maps.google.com/?q="+p.coords.latitude+","+p.coords.longitude+(cfg.addr?" ("+cfg.addr+")":"");
+  addLog("Envió su ubicación");window.location.href=msgLink(t);
+ },function(){toast("No se pudo obtener la ubicación. Revisa el permiso de ubicación.")},{enableHighAccuracy:true,timeout:15000});
+}
+var spoken={};
+function checkMeds(){
+ var now=hhmm(),td=today(),due=null;
+ cfg.meds.forEach(function(m){if(m.t&&m.n&&m.t<=now&&m.done!==td&&!due)due=m});
+ if(!due){$("medwrap").innerHTML="";return}
+ $("medwrap").innerHTML='<a class="med" id="medb" href="'+esc(msgLink("Ya tomé: "+due.n))+'" target="_blank" rel="noopener">💊 Hora de tomar: '+esc(due.n)+'<small>Toca aquí cuando la tomes. Le avisa a '+esc(cfg.cname||"tu cuidador")+'.</small></a>';
+ $("medb").onclick=function(){due.done=td;addLog("Tomó: "+due.n);save();setTimeout(checkMeds,300)};
+ var k=td+due.t+due.n;if(!spoken[k]){spoken[k]=1;buzz();say("Es hora de tomar "+due.n)}
+}
+setInterval(checkMeds,30000);
+
+function fillCfg(){
+ ["cname","cphone","pname","addr","notes","mode","emnum","size"].forEach(function(k){$(k).value=cfg[k]||""});
+ $("showsos").checked=!!cfg.showsos;$("showloc").checked=!!cfg.showloc;$("speak").checked=!!cfg.speak;$("vib").checked=!!cfg.vib;$("pinset").value=cfg.pin||"";
+ drawList();drawMeds();drawLog();
+}
+function drawList(){
+ var h="";cfg.reqs.forEach(function(r,i){
+  h+='<div class="row"><input type="checkbox" data-k="on" data-i="'+i+'"'+(r.on?" checked":"")+' aria-label="Mostrar"><input class="em" type="text" data-k="e" data-i="'+i+'" value="'+esc(r.e)+'" aria-label="Emoji"><input type="text" data-k="t" data-i="'+i+'" value="'+esc(r.t)+'" aria-label="Texto"><button class="x" data-del="'+i+'" aria-label="Borrar">🗑</button></div>'});
+ $("list").innerHTML=h;
+}
+function drawMeds(){
+ var h="";cfg.meds.forEach(function(m,i){
+  h+='<div class="row"><input type="time" data-m="t" data-i="'+i+'" value="'+esc(m.t)+'" aria-label="Hora"><input type="text" data-m="n" data-i="'+i+'" value="'+esc(m.n)+'" placeholder="Nombre y dosis" aria-label="Medicina"><button class="x" data-delm="'+i+'" aria-label="Borrar">🗑</button></div>'});
+ $("meds").innerHTML=h||'<p class="note">Aún no hay medicinas.</p>';
+}
+function drawLog(){
+ $("log").innerHTML=cfg.log.length?cfg.log.map(function(l){var d=new Date(l.d);return "<li>"+esc(l.t)+" · "+d.toLocaleDateString("es",{day:"numeric",month:"short"})+" "+d.toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"})+"</li>"}).join(""):'<li style="list-style:none;margin-left:-18px">Sin avisos todavía.</li>';
+}
+$("list").addEventListener("input",function(e){var t=e.target,i=t.dataset.i,k=t.dataset.k;if(i==null)return;cfg.reqs[i][k]=k==="on"?t.checked:t.value});
+$("list").addEventListener("click",function(e){var d=e.target.closest("[data-del]");if(d){cfg.reqs.splice(+d.dataset.del,1);drawList()}});
+$("meds").addEventListener("input",function(e){var t=e.target,i=t.dataset.i,k=t.dataset.m;if(i==null)return;cfg.meds[i][k]=t.value;cfg.meds[i].done=""});
+$("meds").addEventListener("click",function(e){var d=e.target.closest("[data-delm]");if(d){cfg.meds.splice(+d.dataset.delm,1);drawMeds()}});
+$("add").onclick=function(){cfg.reqs.push({e:"🔔",t:"",on:true});drawList()};
+$("addmed").onclick=function(){cfg.meds.push({t:"08:00",n:"",done:""});drawMeds()};
+$("clearlog").onclick=function(){cfg.log=[];save();drawLog()};
+function commit(){
+ ["cname","cphone","pname","addr","notes","emnum"].forEach(function(k){cfg[k]=$(k).value.trim()});
+ cfg.mode=$("mode").value;cfg.size=$("size").value;cfg.showsos=$("showsos").checked;cfg.showloc=$("showloc").checked;cfg.speak=$("speak").checked;cfg.vib=$("vib").checked;cfg.pin=$("pinset").value.trim();
+ save();render();
+}
+$("save").onclick=function(){commit();show("home");toast("Guardado")};
+$("back2").onclick=function(){commit();show("home")};
+$("reset").onclick=function(){if(this.dataset.s!=="1"){this.dataset.s="1";this.textContent="Toca otra vez para confirmar";return}this.dataset.s="";this.textContent="Restaurar valores iniciales";cfg=clone(DEF);save();fillCfg();render();toast("Valores iniciales restaurados")};
+$("gear").onclick=function(){if(cfg.pin){$("pinin").value="";$("pinerr").textContent="";show("pin")}else{fillCfg();show("cfg")}};
+$("back1").onclick=function(){show("home")};
+$("pinok").onclick=function(){if($("pinin").value===cfg.pin){fillCfg();show("cfg")}else{$("pinerr").textContent="PIN incorrecto. Inténtalo de nuevo."}};
+$("infob").onclick=function(){
+ var t="";if(cfg.pname)t+=cfg.pname+"\n\n";if(cfg.addr)t+="Dirección:\n"+cfg.addr+"\n\n";if(cfg.notes)t+="Datos médicos:\n"+cfg.notes+"\n\n";
+ t+="Cuidador: "+(cfg.cname||"")+" "+cfg.cphone;
+ $("infotxt").textContent=t.trim();show("infov");
+};
+$("backi").onclick=function(){show("home")};
+render();
+</script>
+</body>
+</html>
